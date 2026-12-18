@@ -1,44 +1,272 @@
 # 🏎️ F1 Race Strategy & Pit Wall Simulator
 
-Aplikasi web berbasis **Node.js, Express, EJS, dan Sequelize (SQLite)** untuk mensimulasikan dan mengoptimalkan strategi *pit stop* Formula 1 sebagai studi kasus penerapan algoritma matematis pada mata kuliah **Logika Pemrograman**.
 
-## Fitur & Pemenuhan Kriteria Proyek Besar
-1. **Object-Oriented Programming (OOP):**
-   - `TireCompound` (*abstract base class*) diturunkan menjadi `SoftTire`, `MediumTire`, dan `HardTire` dengan *polymorphism* pada method `calculateLapTime()` (`services/TireCompound.js`).
-   - `RaceSimulator` sebagai *service class* untuk simulasi lap-by-lap dan pencarian strategi optimal (`services/RaceSimulator.js`).
-2. **Algoritma Matematis (CPMK-1):**
-   - Pemodelan degradasi ban non-linear (*tire cliff penalty*), koreksi suhu lintasan, pengurangan beban bahan bakar per lap, serta pencarian kombinasi *stint* 1-stop & 2-stop tercepat (`findOptimalStrategy()`).
-3. **Promise & Async-Await:**
-   - Query asynchronous Sequelize (`Circuit`, `SimulationRun`) dan penulisan file telemetry JSON ke folder `exports/` (`fs.promises.writeFile`).
-4. **EJS Frontend + Template Inheritance:**
-   - Menggunakan `views/layout.ejs` dan 3 halaman utama: `home.ejs` (Command Center & Leaderboard), `form.ejs` (Input & Edit Strategi), dan `results.ejs` (Laporan Telemetry Lap-by-Lap).
-5. **Sequelize ORM + Relasi & CRUD Penuh:**
-   - Relasi **One-to-Many** antara `Circuit` dan `SimulationRun` (`models/index.js`), dilengkapi CRUD lengkap (Create, Read, Update, Delete) pada `SimulationRun`.
+## 👨‍💻 Development Team
 
-## Cara Instalasi & Menjalankan
+**Project:** F1 Race Strategy & Pit Wall Simulator
+
+**Course:** Logika Pemrograman
+
+**Team Members:**
+
+| No. | Name | Student ID |
+|---|---|---|
+| 1 | Zahra Aqliya Arrazi |2610312013 |
+| 2 | Meyla Sonya Putri |2610312022 |
+| 3 | Gizza AlFathir Pratama|2610312029|
+
+
+## **A Formula 1-inspired Race Strategy Simulation and Optimization System**
+
+Aplikasi berbasis web untuk menyimulasikan strategi balapan Formula 1, menganalisis degradasi ban, menghitung estimasi waktu lap, serta membandingkan strategi pit stop untuk mendapatkan hasil balapan yang optimal.
+
+Dibangun menggunakan JavaScript, Node.js, Express.js, EJS, dan SQLite dengan pendekatan Object-Oriented Programming (OOP) dan algoritma optimasi matematis.
+
+---
+
+## 🏁 Project Overview
+
+F1 Race Strategy & Pit Wall Simulator merupakan aplikasi simulasi strategi balapan yang mengadaptasi konsep kerja pit wall dalam Formula 1.
+
+Dalam balapan Formula 1, pemilihan kompon ban, pengelolaan umur ban, temperatur lintasan, dan waktu pit stop merupakan faktor penting yang memengaruhi performa keseluruhan.
+
+Aplikasi ini memungkinkan pengguna untuk:
+- Membuat simulasi balapan berdasarkan konfigurasi tertentu.
+- Memilih strategi penggunaan ban Soft, Medium, dan Hard.
+- Menghitung estimasi waktu setiap lap.
+- Menganalisis degradasi dan kesehatan ban.
+- Membandingkan strategi pengguna dengan benchmark optimasi.
+- Melihat hasil simulasi melalui dashboard bergaya F1 broadcast.
+
+## ✨ Key Features
+
+### 1. Race Simulation
+- Simulasi balapan berdasarkan jumlah lap.
+- Konfigurasi strategi penggunaan ban.
+- Perhitungan estimasi waktu lap.
+- Perhitungan penalti pit stop.
+- Pengaturan gaya berkendara.
+
+### 2. Tire Management System
+
+Mendukung tiga jenis kompon ban:
+
+| Compound | Karakteristik |
+|---|---|
+| 🔴 Soft | Fokus pada kecepatan, dengan degradasi lebih tinggi |
+| 🟡 Medium | Keseimbangan antara kecepatan dan daya tahan |
+| ⚪ Hard | Fokus pada ketahanan untuk stint lebih panjang |
+
+### 3. Tire Degradation Analysis
+- Perhitungan tingkat keausan ban.
+- Analisis umur ban.
+- Perhitungan tire health.
+- Simulasi degradasi berdasarkan temperatur lintasan.
+- Cliff penalty ketika umur ban melewati batas tertentu.
+
+### 4. Strategy Optimization
+- Evaluasi kandidat strategi 1-Stop.
+- Evaluasi kandidat strategi 2-Stop.
+- Perbandingan estimasi total waktu.
+- Pemilihan benchmark berdasarkan waktu simulasi terendah.
+
+### 5. F1 Broadcast-Inspired Dashboard
+- Race timing information.
+- Lap time visualization.
+- Tire compound indicators.
+- Stint timeline.
+- Pit stop information.
+- Tire health monitoring.
+- Race telemetry.
+
+### 6. Telemetry Export
+- Pencatatan hasil simulasi.
+- Penyimpanan data telemetry.
+- Ekspor hasil simulasi dalam format JSON.
+- Analisis data lap demi lap.
+
+### 7. Simulation Management
+- Membuat simulasi.
+- Melihat riwayat simulasi.
+- Mengedit konfigurasi simulasi.
+- Menghapus data simulasi.
+
+---
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| JavaScript | Core programming language |
+| Node.js | JavaScript runtime |
+| Express.js | Backend framework |
+| EJS | Server-side templating |
+| SQLite | Relational database |
+| Sequelize | Object Relational Mapping |
+| HTML5 | Web structure |
+| CSS3 | User interface styling |
+| JavaScript | Frontend interaction |
+| Chart.js / chart library | Data visualization, if included in the project |
+
+---
+
+## 🧠 Core Programming Concepts
+
+Project ini menerapkan beberapa konsep pemrograman berikut.
+
+### Object-Oriented Programming
+
+- **Encapsulation:** Mengelompokkan data dan perilaku ke dalam class.
+- **Inheritance:** Menggunakan class turunan untuk jenis kompon ban.
+- **Polymorphism:** Mengimplementasikan perilaku perhitungan berbeda berdasarkan jenis ban.
+- **Abstraction:** Menggunakan class dasar untuk merepresentasikan karakteristik umum ban.
+
+### Asynchronous Programming
+
+Menggunakan:
+- Promise.
+- Async/Await.
+- Asynchronous database operations.
+- File system operations.
+
+### Database Management
+
+Menggunakan Sequelize ORM dan SQLite untuk:
+- Membuat model database.
+- Mengelola data sirkuit.
+- Menyimpan hasil simulasi.
+- Mengimplementasikan relasi One-to-Many.
+
+### Mathematical Algorithms
+
+- Temperature factor.
+- Tire degradation.
+- Tire health calculation.
+- Lap time calculation.
+- Pit stop penalty.
+- Total race time.
+- Strategy optimization.
+
+---
+
+## ⚙️ Installation & Setup
+
+### Prerequisites
+
+Pastikan perangkat telah memiliki:
+
+- Node.js
+- npm
+- Git
+- Visual Studio Code (recommended)
+
+### 1. Clone Repository
+
+```bash
+git clone https://github.com/USERNAME/f1-pit-wall-simulator.git
+```
+
+### 2. Enter Project Directory
+
+```bash
+cd f1-pit-wall-simulator
+```
+
+### 3. Install Dependencies
+
 ```bash
 npm install
+```
+
+### 4. Run Application
+
+```bash
 npm start
 ```
-Buka browser dan akses `http://localhost:3000`.
 
-## Broadcast-style UI
+Jika project menggunakan script development yang berbeda, jalankan perintah sesuai konfigurasi `package.json`.
 
-Antarmuka menggunakan visual dashboard siaran balap: Race Control masthead, ringkasan waktu, timing tower untuk lap terbaru, grafik evolusi lap time, penanda pit stop, timeline stint, serta ilustrasi kompon Soft/Medium/Hard. Grafik dibangun dari data telemetry simulasi yang tersimpan; bukan data siaran langsung atau data resmi Formula 1.
+### 5. Open in Browser
 
-## Strategy Advisor
+Buka alamat localhost dan port yang ditampilkan oleh terminal ketika server berjalan.
 
-Halaman hasil menyediakan **Strategy Advisor** berbasis aturan (rule-based expert-system style). Advisor membaca hasil simulasi, selisih terhadap benchmark optimasi, mode berkendara, dan tire health untuk menghasilkan insight yang dapat ditelusuri. Implementasi ini berjalan lokal dan **tidak memanggil layanan AI eksternal atau membutuhkan API key**; karena itu jangan menyebutnya sebagai integrasi LLM.
+---
 
-## Catatan Audit terhadap Brief Proyek
+## 🧪 Testing
 
-- Persyaratan inti aplikasi yang terverifikasi pada source code: Node.js/Express, OOP dengan inheritance dan polymorphism, algoritma optimasi matematis, proses async/await untuk database dan file, tiga halaman EJS dengan layout, Sequelize dengan relasi one-to-many, serta CRUD `SimulationRun`.
-- **CPMK-2:** pengembangan proyek ini dibantu ChatGPT sebagai alat bantu pemrograman berbasis AI. Simpan bukti proses penggunaan AI (misalnya percakapan/prompt dan perubahan kode) untuk dilampirkan pada laporan sesuai arahan dosen. Strategy Advisor di aplikasi sendiri adalah sistem aturan lokal, bukan model AI generatif.
-- **Laporan proyek** (judul/anggota, deskripsi, penjelasan algoritma, Sequelize/async, diagram class, ERD, screenshot, dan kesimpulan) masih perlu disusun sebagai dokumen pengumpulan.
-- **Video presentasi 5–10 menit** masih perlu direkam terpisah dengan menjelaskan alur dan demonstrasi fitur.
+Jalankan pengujian menggunakan:
 
-## Catatan Pengujian
+```bash
+npm test
+```
 
-Aplikasi menggunakan SQLite lokal. Jalankan `npm install`, lalu `npm start`. Database `database.sqlite` akan dibuat dan diisi data sirkuit awal saat aplikasi pertama kali dijalankan.
+Pengujian digunakan untuk memeriksa fungsi dan logika utama aplikasi sesuai test case yang tersedia.
 
-Jalankan pengujian logika inti dengan `npm test` (menggunakan test runner bawaan Node.js dan tidak memerlukan database).
+---
+
+## 📊 Simulation Workflow
+
+Alur kerja aplikasi:
+
+```text
+User Input
+    |
+    v
+Race Configuration
+    |
+    v
+Tire Compound Selection
+    |
+    v
+Race Simulation
+    |
+    v
+Lap Time Calculation
+    |
+    v
+Tire Degradation Analysis
+    |
+    v
+Pit Stop Calculation
+    |
+    v
+Strategy Optimization
+    |
+    v
+Telemetry Generation
+    |
+    v
+Results Dashboard
+```
+
+---
+
+## 📈 Benchmark & Performance Analysis
+
+Aplikasi membandingkan strategi yang dibuat pengguna dengan strategi benchmark yang dihasilkan oleh algoritma optimasi.
+
+Parameter evaluasi meliputi:
+
+- Total race time.
+- Number of pit stops.
+- Tire compound selection.
+- Tire degradation.
+- Lap time consistency.
+- Strategy efficiency.
+
+Tujuan utama perbandingan adalah mengidentifikasi strategi dengan estimasi waktu balapan paling rendah berdasarkan model simulasi.
+
+---
+
+## 🎯 Project Objectives
+
+1. Mengimplementasikan konsep Object-Oriented Programming.
+2. Menerapkan algoritma matematis dalam simulasi balapan.
+3. Menggunakan Promise dan Async/Await.
+4. Mengimplementasikan database menggunakan SQLite dan Sequelize.
+5. Membangun aplikasi simulasi dengan antarmuka interaktif.
+6. Menerapkan algoritma pencarian strategi pit stop yang optimal.
+
+---
+
+**Built with passion for racing strategy and programming.**
