@@ -1,0 +1,18 @@
+{
+  "name": "f1-pit-wall-simulator",
+  "version": "1.0.0",
+  "description": "F1 Race Strategy & Pit Wall Simulator - Proyek Besar Logika Pemrograman",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-ejs-layouts": "^2.5.1",
+    "method-override": "^3.0.0",
+    "sequelize": "^6.37.3",
+    "sqlite3": "^5.1.7"
+  }
+}

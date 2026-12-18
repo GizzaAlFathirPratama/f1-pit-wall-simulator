@@ -1,0 +1,228 @@
+<%
+  const telemetryRows = detailResult.lapTelemetry || [];
+  const totalLaps = telemetryRows.length || 1;
+  const stintGroups = [];
+  telemetryRows.forEach((row) => {
+    let group = stintGroups.find((item) => item.stint === row.stint);
+    if (!group) {
+      group = { stint: row.stint, compound: row.compound, rows: [] };
+      stintGroups.push(group);
+    }
+    group.rows.push(row);
+  });
+  const lapTimes = telemetryRows.map((row) => row.lapTime);
+  const fastestLap = lapTimes.length ? Math.min(...lapTimes) : 0;
+  const slowestLap = lapTimes.length ? Math.max(...lapTimes) : 1;
+  const chartMin = Math.floor((fastestLap - 0.15) * 10) / 10;
+  const chartMax = Math.ceil((slowestLap + 0.15) * 10) / 10;
+  const chartLeft = 48;
+  const chartRight = 770;
+  const chartTop = 18;
+  const chartBottom = 192;
+  const chartX = (lap) => chartLeft + ((lap - 1) / Math.max(1, totalLaps - 1)) * (chartRight - chartLeft);
+  const chartY = (time) => chartBottom - ((time - chartMin) / Math.max(0.1, chartMax - chartMin)) * (chartBottom - chartTop);
+  const lapTicks = [...new Set([1, Math.ceil(totalLaps * 0.25), Math.ceil(totalLaps * 0.5), Math.ceil(totalLaps * 0.75), totalLaps])];
+  const recentLaps = telemetryRows.slice(-9).reverse();
+  const compoundLabel = (compound) => compound === 'Soft' ? 'S' : (compound === 'Medium' ? 'M' : 'H');
+  const compoundClass = (compound) => `tire-${String(compound || 'medium').toLowerCase()}`;
+%>
+<section class="section results-page broadcast-results">
+  <div class="broadcast-masthead">
+    <div class="broadcast-masthead-left">
+      <span class="broadcast-f1-mark">F1</span>
+      <div><strong>RACE CONTROL</strong><small>STRATEGY & TELEMETRY BROADCAST</small></div>
+    </div>
+    <div class="broadcast-session"><span class="broadcast-status-dot"></span> SESSION COMPLETE <i></i> SIMULATION DATA</div>
+  </div>
+
+  <div class="broadcast-race-header">
+    <div class="broadcast-race-title">
+      <div class="eyebrow"><span class="eyebrow-line"></span> RACE REPLAY / STRATEGY ANALYSIS</div>
+      <span class="badge-country result-country"><%= simulation.Circuit.name %> · <%= simulation.Circuit.country %></span>
+      <h1><%= simulation.playerName %><span> / <%= simulation.teamName %></span></h1>
+      <p><%= simulation.Circuit.name %> Grand Prix <b>·</b> <%= simulation.drivingStyle.toUpperCase() %> PACE <b>·</b> <%= simulation.Circuit.trackTemp %>°C TRACK</p>
+    </div>
+    <div class="broadcast-race-actions">
+      <div class="broadcast-lap-counter"><small>RACE DISTANCE</small><strong><%= String(totalLaps).padStart(2, '0') %><span> LAPS</span></strong></div>
+      <a href="/simulate/<%= simulation.id %>/edit" class="btn btn-ghost">Edit strategy</a>
+      <a href="/" class="btn btn-primary">Pit wall <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+
+  <div class="broadcast-kpi-strip">
+    <article class="broadcast-kpi broadcast-kpi-main">
+      <span class="broadcast-kpi-label">TOTAL RACE TIME</span>
+      <strong><%= formatSeconds(simulation.totalRaceTime) %></strong>
+      <small>PLAYER STRATEGY</small>
+    </article>
+    <article class="broadcast-kpi">
+      <span class="broadcast-kpi-label">FASTEST LAP</span>
+      <strong><%= fastestLap.toFixed(3) %><small>s</small></strong>
+      <small>LAP <%= String((telemetryRows.find((row) => row.lapTime === fastestLap) || { lap: 0 }).lap).padStart(2, '0') %></small>
+    </article>
+    <article class="broadcast-kpi">
+      <span class="broadcast-kpi-label">OPTIMIZED TARGET</span>
+      <strong><%= formatSeconds(simulation.optimalTime) %></strong>
+      <small><%= optimalResult.type.toUpperCase() %> BENCHMARK</small>
+    </article>
+    <article class="broadcast-kpi">
+      <span class="broadcast-kpi-label">STRATEGY SCORE</span>
+      <strong><%= simulation.efficiencyScore %><small>/100</small></strong>
+      <small>EFFICIENCY RATING</small>
+    </article>
+    <article class="broadcast-kpi">
+      <span class="broadcast-kpi-label">MIN TYRE CONDITION</span>
+      <strong><%= simulation.minTireHealth %><small>%</small></strong>
+      <small class="<%= simulation.minTireHealth < 15 ? 'status-critical' : 'status-healthy' %>"><%= simulation.minTireHealth < 15 ? 'TYRE CLIFF' : 'UNDER CONTROL' %></small>
+    </article>
+  </div>
+
+  <div class="broadcast-main-grid">
+    <div class="broadcast-main-column">
+      <section class="broadcast-panel strategy-panel">
+        <div class="broadcast-panel-heading">
+          <div><span class="broadcast-panel-kicker">PIT WALL GRAPHIC / 01</span><h2>Tyre strategy</h2></div>
+          <span class="broadcast-panel-meta"><%= detailResult.pitStops %> PIT STOP<%= detailResult.pitStops === 1 ? '' : 'S' %></span>
+        </div>
+        <div class="stint-timeline" role="img" aria-label="Strategi ban per stint">
+          <% stintGroups.forEach((group) => { %>
+            <div class="stint-timeline-segment <%= compoundClass(group.compound) %>" style="width: <%= (group.rows.length / totalLaps * 100).toFixed(2) %>%">
+              <strong><%= compoundLabel(group.compound) %></strong>
+              <span><%= group.rows.length %> L</span>
+            </div>
+          <% }) %>
+        </div>
+        <div class="stint-detail-grid">
+          <% stintGroups.forEach((group) => { %>
+            <div class="stint-detail-item">
+              <span class="broadcast-tyre-icon <%= compoundClass(group.compound) %>"><b><%= compoundLabel(group.compound) %></b></span>
+              <div><strong><%= group.compound.toUpperCase() %></strong><small>STINT <%= String(group.stint).padStart(2, '0') %> · LAP <%= group.rows[0].lap %>–<%= group.rows[group.rows.length - 1].lap %></small></div>
+              <b class="stint-lap-total"><%= group.rows.length %><small> LAPS</small></b>
+            </div>
+          <% }) %>
+        </div>
+        <div class="broadcast-tyre-key">
+          <div class="broadcast-tyre-key-item"><span class="broadcast-tyre-icon tire-soft"><b>S</b></span><div><strong>SOFT</strong><small>PEAK PACE · HIGH DEGRADATION</small></div></div>
+          <div class="broadcast-tyre-key-item"><span class="broadcast-tyre-icon tire-medium"><b>M</b></span><div><strong>MEDIUM</strong><small>BALANCED PACE & DURABILITY</small></div></div>
+          <div class="broadcast-tyre-key-item"><span class="broadcast-tyre-icon tire-hard"><b>H</b></span><div><strong>HARD</strong><small>LONG STINT · LOWER DEGRADATION</small></div></div>
+        </div>
+      </section>
+
+      <section class="broadcast-panel pace-panel">
+        <div class="broadcast-panel-heading">
+          <div><span class="broadcast-panel-kicker">TELEMETRY / 02</span><h2>Lap time evolution</h2></div>
+          <div class="broadcast-chart-legend">
+            <span><i class="legend-line legend-soft"></i> SOFT</span>
+            <span><i class="legend-line legend-medium"></i> MEDIUM</span>
+            <span><i class="legend-line legend-hard"></i> HARD</span>
+          </div>
+        </div>
+        <div class="broadcast-chart-summary"><span>LAP TIME <b>SECONDS</b></span><span>RACE LAP <b>01–<%= String(totalLaps).padStart(2, '0') %></b></span></div>
+        <div class="broadcast-chart-wrap">
+          <svg class="lap-time-chart" viewBox="0 0 800 235" role="img" aria-label="Grafik waktu lap berdasarkan nomor lap">
+            <% for (let tick = 0; tick <= 4; tick += 1) { const y = chartTop + tick * ((chartBottom - chartTop) / 4); const val = chartMax - tick * ((chartMax - chartMin) / 4); %>
+              <line x1="<%= chartLeft %>" y1="<%= y %>" x2="<%= chartRight %>" y2="<%= y %>" class="chart-gridline" />
+              <text x="<%= chartLeft - 10 %>" y="<%= y + 4 %>" text-anchor="end" class="chart-axis-label"><%= val.toFixed(1) %></text>
+            <% } %>
+            <% lapTicks.forEach((lap) => { const x = chartX(lap); %>
+              <line x1="<%= x %>" y1="<%= chartTop %>" x2="<%= x %>" y2="<%= chartBottom %>" class="chart-gridline chart-gridline-vertical" />
+              <text x="<%= x %>" y="218" text-anchor="middle" class="chart-axis-label">L<%= lap %></text>
+            <% }) %>
+            <% telemetryRows.filter((row) => row.pitStop).forEach((row) => { const x = chartX(row.lap); %>
+              <line x1="<%= x %>" y1="<%= chartTop %>" x2="<%= x %>" y2="<%= chartBottom %>" class="chart-pit-line" />
+              <text x="<%= Math.min(x + 5, chartRight - 28) %>" y="13" class="chart-pit-label">PIT</text>
+            <% }) %>
+            <% stintGroups.forEach((group) => { const points = group.rows.map((row) => `${chartX(row.lap)},${chartY(row.lapTime)}`).join(' '); %>
+              <polyline points="<%= points %>" class="chart-series chart-series-<%= group.compound.toLowerCase() %>" />
+            <% }) %>
+            <% telemetryRows.filter((row) => row.lapTime === fastestLap).forEach((row) => { %>
+              <circle cx="<%= chartX(row.lap) %>" cy="<%= chartY(row.lapTime) %>" r="5" class="chart-fastest-dot" />
+            <% }) %>
+          </svg>
+        </div>
+        <div class="chart-footnote"><span><i class="chart-fastest-key"></i> FASTEST LAP <b><%= fastestLap.toFixed(3) %>s</b></span><span>Vertical marker = pit stop lap</span></div>
+      </section>
+
+      <section class="broadcast-panel telemetry-panel">
+        <div class="broadcast-panel-heading">
+          <div><span class="broadcast-panel-kicker">RACE DATA / 03</span><h2>Lap-by-lap telemetry</h2></div>
+          <span class="broadcast-panel-meta"><%= telemetryRows.length %> LAPS LOGGED</span>
+        </div>
+        <div class="table-wrap broadcast-table-wrap">
+          <table class="broadcast-table">
+            <thead><tr><th>LAP</th><th>STINT</th><th>TYRE</th><th>TYRE AGE</th><th>LAP TIME</th><th>TYRE HEALTH</th><th>RACE CONTROL</th></tr></thead>
+            <tbody>
+              <% telemetryRows.forEach((row) => { %>
+                <tr class="<%= row.pitStop ? 'pit-row' : '' %>">
+                  <td><strong class="lap-number"><%= String(row.lap).padStart(2, '0') %></strong></td>
+                  <td><span class="stint-label">S<%= String(row.stint).padStart(2, '0') %></span></td>
+                  <td><span class="tire <%= compoundClass(row.compound) %>"><%= row.compound.toUpperCase() %></span></td>
+                  <td><%= row.lapAge %> L</td>
+                  <td><strong class="time-value"><%= row.lapTime.toFixed(3) %>s</strong><% if (row.lapTime === fastestLap) { %><span class="fastest-tag">FL</span><% } %></td>
+                  <td><div class="health-cell"><div class="health-bar"><div class="health-fill" style="width: <%= row.tireHealth %>%; background: <%= row.tireHealth > 50 ? '#31c48d' : (row.tireHealth > 20 ? '#e8b44f' : '#f05252') %>;"></div></div><small><%= row.tireHealth %>%</small></div></td>
+                  <td><% if (row.pitStop) { %><span class="badge-pit">PIT IN <small>+<%= simulation.Circuit.pitLossTime %>s</small></span><% } else if (row.tireHealth < 15) { %><span class="badge-warn">TYRE CLIFF</span><% } else { %><span class="status-normal">GREEN</span><% } %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <aside class="broadcast-side-column">
+      <section class="broadcast-panel timing-tower-panel">
+        <div class="broadcast-panel-heading">
+          <div><span class="broadcast-panel-kicker">LIVE TIMING / 04</span><h2>Timing tower</h2></div>
+          <span class="timing-live-tag">FINAL</span>
+        </div>
+        <div class="timing-tower-caption"><span>LAP</span><span>TYRE</span><span>TIME</span><span>Δ BEST</span></div>
+        <% recentLaps.forEach((row, index) => { %>
+          <div class="timing-tower-row <%= row.lapTime === fastestLap ? 'timing-fastest' : '' %>">
+            <strong class="tower-lap"><%= String(row.lap).padStart(2, '0') %></strong>
+            <span class="broadcast-tyre-icon small <%= compoundClass(row.compound) %>"><b><%= compoundLabel(row.compound) %></b></span>
+            <strong class="tower-time"><%= row.lapTime.toFixed(3) %></strong>
+            <span class="tower-delta"><%= row.lapTime === fastestLap ? 'BEST' : `+${(row.lapTime - fastestLap).toFixed(3)}` %></span>
+          </div>
+        <% }) %>
+        <div class="timing-tower-footer"><span>SHOWING LAST <%= recentLaps.length %> LAPS</span><span>Δ VS FASTEST LAP</span></div>
+      </section>
+
+      <section class="broadcast-panel benchmark-panel">
+        <div class="broadcast-panel-heading"><div><span class="broadcast-panel-kicker">OPTIMIZER / 05</span><h2>Benchmark strategy</h2></div></div>
+        <div class="benchmark-type"><span>MATHEMATICAL OPTIMIZER</span><strong><%= optimalResult.type %></strong></div>
+        <div class="benchmark-stints">
+          <% optimalResult.stints.forEach((stint, index) => { %>
+            <div class="benchmark-stint-row"><span class="broadcast-tyre-icon <%= compoundClass(stint.compound) %>"><b><%= compoundLabel(stint.compound) %></b></span><div><strong><%= stint.compound.toUpperCase() %></strong><small>STINT <%= index + 1 %></small></div><b><%= stint.laps %><small> L</small></b></div>
+          <% }) %>
+        </div>
+        <div class="benchmark-total"><span>OPTIMIZED RACE TIME</span><strong><%= formatSeconds(optimalResult.totalRaceTime) %></strong></div>
+        <div class="benchmark-gap"><span>PLAYER GAP</span><strong class="<%= simulation.totalRaceTime <= optimalResult.totalRaceTime ? 'gap-positive' : 'gap-negative' %>"><%= simulation.totalRaceTime - optimalResult.totalRaceTime > 0 ? '+' : '' %><%= (simulation.totalRaceTime - optimalResult.totalRaceTime).toFixed(3) %>s</strong></div>
+      </section>
+
+      <section class="broadcast-panel tyre-health-panel">
+        <div class="broadcast-panel-heading"><div><span class="broadcast-panel-kicker">TYRE MANAGEMENT / 06</span><h2>Tyre condition</h2></div></div>
+        <% stintGroups.forEach((group) => { const lastRow = group.rows[group.rows.length - 1]; %>
+          <div class="tyre-health-stint">
+            <div class="tyre-health-heading"><span class="broadcast-tyre-icon small <%= compoundClass(group.compound) %>"><b><%= compoundLabel(group.compound) %></b></span><strong><%= group.compound.toUpperCase() %></strong><small>STINT <%= group.stint %></small><b><%= lastRow.tireHealth %>%</b></div>
+            <div class="tyre-health-track"><span class="<%= lastRow.tireHealth < 15 ? 'health-critical' : (lastRow.tireHealth < 40 ? 'health-warning' : 'health-good') %>" style="width:<%= lastRow.tireHealth %>%"></span></div>
+          </div>
+        <% }) %>
+      </section>
+    </aside>
+  </div>
+
+  <section class="advisor-panel advisor-<%= advisorInsights.status %>">
+    <div class="advisor-heading">
+      <div><div class="eyebrow"><span class="eyebrow-line"></span> STRATEGY ADVISOR / RULE-BASED INSIGHTS</div><h2><%= advisorInsights.headline %></h2><p>Analisis transparan berdasarkan waktu simulasi, benchmark matematis, dan kondisi ban. Advisor ini berjalan lokal dengan aturan yang dapat ditelusuri, tanpa API AI eksternal.</p></div>
+      <span class="advisor-status"><%= advisorInsights.statusLabel %></span>
+    </div>
+    <div class="advisor-metrics">
+      <div class="advisor-metric"><span>GAP DARI BENCHMARK</span><strong><%= advisorInsights.benchmarkGap > 0 ? '+' : '' %><%= advisorInsights.benchmarkGap.toFixed(3) %>s</strong></div>
+      <div class="advisor-metric"><span>LAP DI BAWAH 15% TYRE HEALTH</span><strong><%= advisorInsights.lowHealthLaps %></strong></div>
+      <div class="advisor-metric"><span>STRATEGI PEMBANDING</span><strong><%= optimalResult.type %></strong></div>
+    </div>
+    <div class="advisor-insights">
+      <% advisorInsights.insights.forEach((insight) => { %><article class="advisor-insight insight-<%= insight.level %>"><span class="insight-indicator" aria-hidden="true"></span><div><strong><%= insight.title %></strong><p><%= insight.description %></p></div></article><% }) %>
+    </div>
+  </section>
+</section>

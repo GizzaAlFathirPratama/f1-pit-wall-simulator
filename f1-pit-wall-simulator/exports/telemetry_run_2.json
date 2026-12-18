@@ -1,0 +1,500 @@
+{
+  "id": 2,
+  "playerName": "Horner",
+  "teamName": "Redbull Racing",
+  "circuit": "Silverstone Circuit",
+  "playerResult": {
+    "totalRaceTime": 4626.18,
+    "minTireHealth": 2.5,
+    "pitStops": 1,
+    "lapTelemetry": [
+      {
+        "lap": 1,
+        "stint": 1,
+        "compound": "Soft",
+        "lapAge": 1,
+        "lapTime": 87.9,
+        "pitStop": false,
+        "tireHealth": 94.3
+      },
+      {
+        "lap": 2,
+        "stint": 1,
+        "compound": "Soft",
+        "lapAge": 2,
+        "lapTime": 87.965,
+        "pitStop": false,
+        "tireHealth": 88.5
+      },
+      {
+        "lap": 3,
+        "stint": 1,
+        "compound": "Soft",
+        "lapAge": 3,
+        "lapTime": 88.031,
+        "pitStop": false,
+        "tireHealth": 82.8
+      },
+      {
+        "lap": 4,
+        "stint": 1,
+        "compound": "Soft",
+        "lapAge": 4,
+        "lapTime": 88.096,
+        "pitStop": false,
+        "tireHealth": 77.1
+      },
+      {
+        "lap": 5,
+        "stint": 1,
+        "compound": "Soft",
+        "lapAge": 5,
+        "lapTime": 88.162,
+        "pitStop": false,
+        "tireHealth": 71.3
+      },
+      {
+        "lap": 6,
+        "stint": 1,
+        "compound": "Soft",
+        "lapAge": 6,
+        "lapTime": 88.227,
+        "pitStop": false,
+        "tireHealth": 65.6
+      },
+      {
+        "lap": 7,
+        "stint": 1,
+        "compound": "Soft",
+        "lapAge": 7,
+        "lapTime": 88.293,
+        "pitStop": false,
+        "tireHealth": 59.9
+      },
+      {
+        "lap": 8,
+        "stint": 1,
+        "compound": "Soft",
+        "lapAge": 8,
+        "lapTime": 88.358,
+        "pitStop": false,
+        "tireHealth": 54.1
+      },
+      {
+        "lap": 9,
+        "stint": 1,
+        "compound": "Soft",
+        "lapAge": 9,
+        "lapTime": 88.424,
+        "pitStop": false,
+        "tireHealth": 48.4
+      },
+      {
+        "lap": 10,
+        "stint": 1,
+        "compound": "Soft",
+        "lapAge": 10,
+        "lapTime": 88.489,
+        "pitStop": false,
+        "tireHealth": 42.7
+      },
+      {
+        "lap": 11,
+        "stint": 1,
+        "compound": "Soft",
+        "lapAge": 11,
+        "lapTime": 88.555,
+        "pitStop": false,
+        "tireHealth": 36.9
+      },
+      {
+        "lap": 12,
+        "stint": 1,
+        "compound": "Soft",
+        "lapAge": 12,
+        "lapTime": 88.62,
+        "pitStop": false,
+        "tireHealth": 31.2
+      },
+      {
+        "lap": 13,
+        "stint": 1,
+        "compound": "Soft",
+        "lapAge": 13,
+        "lapTime": 88.686,
+        "pitStop": false,
+        "tireHealth": 25.5
+      },
+      {
+        "lap": 14,
+        "stint": 1,
+        "compound": "Soft",
+        "lapAge": 14,
+        "lapTime": 88.751,
+        "pitStop": false,
+        "tireHealth": 19.7
+      },
+      {
+        "lap": 15,
+        "stint": 1,
+        "compound": "Soft",
+        "lapAge": 15,
+        "lapTime": 88.817,
+        "pitStop": false,
+        "tireHealth": 14
+      },
+      {
+        "lap": 16,
+        "stint": 1,
+        "compound": "Soft",
+        "lapAge": 16,
+        "lapTime": 88.882,
+        "pitStop": false,
+        "tireHealth": 8.3
+      },
+      {
+        "lap": 17,
+        "stint": 1,
+        "compound": "Soft",
+        "lapAge": 17,
+        "lapTime": 89.168,
+        "pitStop": false,
+        "tireHealth": 2.5
+      },
+      {
+        "lap": 18,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 1,
+        "lapTime": 88.556,
+        "pitStop": true,
+        "tireHealth": 97.6
+      },
+      {
+        "lap": 19,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 2,
+        "lapTime": 88.561,
+        "pitStop": false,
+        "tireHealth": 95.2
+      },
+      {
+        "lap": 20,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 3,
+        "lapTime": 88.565,
+        "pitStop": false,
+        "tireHealth": 92.8
+      },
+      {
+        "lap": 21,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 4,
+        "lapTime": 88.57,
+        "pitStop": false,
+        "tireHealth": 90.3
+      },
+      {
+        "lap": 22,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 5,
+        "lapTime": 88.575,
+        "pitStop": false,
+        "tireHealth": 87.9
+      },
+      {
+        "lap": 23,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 6,
+        "lapTime": 88.579,
+        "pitStop": false,
+        "tireHealth": 85.5
+      },
+      {
+        "lap": 24,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 7,
+        "lapTime": 88.584,
+        "pitStop": false,
+        "tireHealth": 83.1
+      },
+      {
+        "lap": 25,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 8,
+        "lapTime": 88.589,
+        "pitStop": false,
+        "tireHealth": 80.7
+      },
+      {
+        "lap": 26,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 9,
+        "lapTime": 88.594,
+        "pitStop": false,
+        "tireHealth": 78.3
+      },
+      {
+        "lap": 27,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 10,
+        "lapTime": 88.598,
+        "pitStop": false,
+        "tireHealth": 75.9
+      },
+      {
+        "lap": 28,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 11,
+        "lapTime": 88.603,
+        "pitStop": false,
+        "tireHealth": 73.4
+      },
+      {
+        "lap": 29,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 12,
+        "lapTime": 88.608,
+        "pitStop": false,
+        "tireHealth": 71
+      },
+      {
+        "lap": 30,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 13,
+        "lapTime": 88.612,
+        "pitStop": false,
+        "tireHealth": 68.6
+      },
+      {
+        "lap": 31,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 14,
+        "lapTime": 88.617,
+        "pitStop": false,
+        "tireHealth": 66.2
+      },
+      {
+        "lap": 32,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 15,
+        "lapTime": 88.622,
+        "pitStop": false,
+        "tireHealth": 63.8
+      },
+      {
+        "lap": 33,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 16,
+        "lapTime": 88.626,
+        "pitStop": false,
+        "tireHealth": 61.4
+      },
+      {
+        "lap": 34,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 17,
+        "lapTime": 88.631,
+        "pitStop": false,
+        "tireHealth": 59
+      },
+      {
+        "lap": 35,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 18,
+        "lapTime": 88.636,
+        "pitStop": false,
+        "tireHealth": 56.5
+      },
+      {
+        "lap": 36,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 19,
+        "lapTime": 88.641,
+        "pitStop": false,
+        "tireHealth": 54.1
+      },
+      {
+        "lap": 37,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 20,
+        "lapTime": 88.645,
+        "pitStop": false,
+        "tireHealth": 51.7
+      },
+      {
+        "lap": 38,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 21,
+        "lapTime": 88.65,
+        "pitStop": false,
+        "tireHealth": 49.3
+      },
+      {
+        "lap": 39,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 22,
+        "lapTime": 88.655,
+        "pitStop": false,
+        "tireHealth": 46.9
+      },
+      {
+        "lap": 40,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 23,
+        "lapTime": 88.659,
+        "pitStop": false,
+        "tireHealth": 44.5
+      },
+      {
+        "lap": 41,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 24,
+        "lapTime": 88.664,
+        "pitStop": false,
+        "tireHealth": 42.1
+      },
+      {
+        "lap": 42,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 25,
+        "lapTime": 88.669,
+        "pitStop": false,
+        "tireHealth": 39.6
+      },
+      {
+        "lap": 43,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 26,
+        "lapTime": 88.673,
+        "pitStop": false,
+        "tireHealth": 37.2
+      },
+      {
+        "lap": 44,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 27,
+        "lapTime": 88.678,
+        "pitStop": false,
+        "tireHealth": 34.8
+      },
+      {
+        "lap": 45,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 28,
+        "lapTime": 88.683,
+        "pitStop": false,
+        "tireHealth": 32.4
+      },
+      {
+        "lap": 46,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 29,
+        "lapTime": 88.688,
+        "pitStop": false,
+        "tireHealth": 30
+      },
+      {
+        "lap": 47,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 30,
+        "lapTime": 88.692,
+        "pitStop": false,
+        "tireHealth": 27.6
+      },
+      {
+        "lap": 48,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 31,
+        "lapTime": 88.697,
+        "pitStop": false,
+        "tireHealth": 25.2
+      },
+      {
+        "lap": 49,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 32,
+        "lapTime": 88.702,
+        "pitStop": false,
+        "tireHealth": 22.7
+      },
+      {
+        "lap": 50,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 33,
+        "lapTime": 88.706,
+        "pitStop": false,
+        "tireHealth": 20.3
+      },
+      {
+        "lap": 51,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 34,
+        "lapTime": 88.711,
+        "pitStop": false,
+        "tireHealth": 17.9
+      },
+      {
+        "lap": 52,
+        "stint": 2,
+        "compound": "Hard",
+        "lapAge": 35,
+        "lapTime": 88.716,
+        "pitStop": false,
+        "tireHealth": 15.5
+      }
+    ]
+  },
+  "optimalResult": {
+    "type": "2-Stop",
+    "stints": [
+      {
+        "compound": "Soft",
+        "laps": 18
+      },
+      {
+        "compound": "Medium",
+        "laps": 18
+      },
+      {
+        "compound": "Soft",
+        "laps": 16
+      }
+    ],
+    "totalRaceTime": 4616.724
+  },
+  "efficiencyScore": 76.8
+}

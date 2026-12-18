@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080d18" />
+  <meta name="description" content="F1 Race Strategy & Pit Wall Simulator — laboratorium strategi balap dan optimasi pit stop." />
+  <title><%= title %> | F1 Pit Wall Simulator</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="app-background" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="broadcast-topline" aria-hidden="true"></div>
+    <div class="container nav-inner">
+      <a href="/" class="brand" aria-label="F1 Pit Wall Simulator - Beranda">
+        <span class="brand-mark">F1</span>
+        <span class="brand-copy">
+          <strong>PIT WALL</strong>
+          <small>RACE STRATEGY SIMULATOR</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="/" class="nav-link">Command Center</a>
+        <a href="/simulate" class="btn btn-nav"><span aria-hidden="true">＋</span> Simulasi Baru</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-shell">
+    <%- body %>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>F1 PIT WALL SIMULATOR</strong>
+        <p>Proyek Besar Logika Pemrograman · Teknik Industri</p>
+      </div>
+      <span class="footer-stack">NODE.JS <i></i> EJS <i></i> SEQUELIZE</span>
+    </div>
+  </footer>
+</body>
+</html>

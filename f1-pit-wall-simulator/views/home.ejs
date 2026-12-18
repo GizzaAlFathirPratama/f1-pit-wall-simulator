@@ -1,0 +1,147 @@
+<section class="hero hero-home">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="eyebrow-line"></span> RACE ENGINEERING / COMMAND CENTER</div>
+    <h1>Strategi hebat dimulai dari <span>pit wall.</span></h1>
+    <p>Rancang strategi ban, atur stint, dan bandingkan hasil balapanmu dengan algoritma optimasi. Setiap keputusan dihitung hingga level lap.</p>
+    <div class="hero-actions">
+      <a href="/simulate" class="btn btn-primary">Mulai simulasi <span aria-hidden="true">↗</span></a>
+      <a href="#circuits" class="btn btn-ghost">Lihat sirkuit <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hero-footnote">
+      <span class="live-dot"></span>
+      <span>STRATEGY LAB</span>
+      <span class="hero-footnote-divider"></span>
+      <span>SOFT · MEDIUM · HARD</span>
+    </div>
+  </div>
+
+  <div class="hero-art" aria-hidden="true">
+    <div class="hero-art-grid"></div>
+    <div class="hero-ring hero-ring-outer"></div>
+    <div class="hero-ring hero-ring-inner"></div>
+    <div class="hero-core">
+      <span class="hero-core-label">RACE</span>
+      <strong>F1</strong>
+      <span class="hero-core-caption">STRATEGY LAB</span>
+    </div>
+    <div class="hero-art-tag hero-art-tag-top"><span class="tag-dot tag-red"></span> PLAN</div>
+    <div class="hero-art-tag hero-art-tag-bottom"><span class="tag-dot tag-green"></span> SIMULATE</div>
+    <div class="hero-art-index">01 <span>/ 03</span></div>
+  </div>
+</section>
+
+<section class="broadcast-tyre-ribbon" aria-label="Broadcast tyre compound guide">
+  <div class="tyre-ribbon-heading"><span class="broadcast-live-mark"></span><strong>TYRE COMPOUND GUIDE</strong><small>DRY WEATHER COMPOUNDS</small></div>
+  <div class="tyre-ribbon-items">
+    <div class="tyre-ribbon-item"><span class="broadcast-tyre-icon tire-soft"><b>S</b></span><div><strong>SOFT</strong><small>Fastest · Higher degradation</small></div></div>
+    <div class="tyre-ribbon-item"><span class="broadcast-tyre-icon tire-medium"><b>M</b></span><div><strong>MEDIUM</strong><small>Balanced · Versatile</small></div></div>
+    <div class="tyre-ribbon-item"><span class="broadcast-tyre-icon tire-hard"><b>H</b></span><div><strong>HARD</strong><small>Durable · Longer stints</small></div></div>
+  </div>
+  <span class="tyre-ribbon-note">SIMULATOR COMPOUND MODEL</span>
+</section>
+
+<section class="section" id="circuits">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow"><span class="eyebrow-line"></span> TRACK SELECTION</div>
+      <h2>Kalender sirkuit</h2>
+      <p class="section-description">Pilih lintasan untuk memulai perhitungan strategi balapan.</p>
+    </div>
+    <span class="section-count"><strong><%= circuits.length %></strong> SIRKUIT TERSEDIA</span>
+  </div>
+
+  <div class="grid-cards">
+    <% circuits.forEach((c, index) => { %>
+      <article class="card circuit-card">
+        <div class="circuit-card-top">
+          <span class="card-index">0<%= index + 1 %></span>
+          <span class="badge-country"><%= c.country %></span>
+        </div>
+        <div class="circuit-laps"><strong><%= c.totalLaps %></strong><span>LAPS</span></div>
+        <h3><%= c.name %></h3>
+        <div class="circuit-specs">
+          <div><span>BASE LAP TIME</span><strong><%= c.baseLapTime %><small>s</small></strong></div>
+          <div><span>PIT LANE LOSS</span><strong>+<%= c.pitLossTime %><small>s</small></strong></div>
+          <div><span>TRACK TEMP</span><strong><%= c.trackTemp %><small>°C</small></strong></div>
+        </div>
+        <a href="/simulate?circuitId=<%= c.id %>" class="card-link">Pilih sirkuit <span aria-hidden="true">↗</span></a>
+      </article>
+    <% }) %>
+  </div>
+</section>
+
+<section class="section leaderboard-section">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow"><span class="eyebrow-line"></span> STRATEGY PERFORMANCE</div>
+      <h2>Leaderboard & riwayat</h2>
+      <p class="section-description">Perbandingan hasil simulasi berdasarkan skor efisiensi strategi.</p>
+    </div>
+    <span class="section-count">TOP <strong>10</strong> SIMULASI</span>
+  </div>
+
+  <% if (recentRuns.length === 0) { %>
+    <div class="empty-box">
+      <div class="empty-icon" aria-hidden="true">＋</div>
+      <h3>Belum ada data balapan</h3>
+      <p>Jalankan simulasi pertama untuk mengisi leaderboard dan menyimpan riwayat strategi.</p>
+      <a href="/simulate" class="btn btn-primary">Buat simulasi pertama <span aria-hidden="true">↗</span></a>
+    </div>
+  <% } else { %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="rank-column">POS</th>
+            <th>STRATEGIST / TIM</th>
+            <th>SIRKUIT</th>
+            <th>STRATEGI STINT</th>
+            <th>TOTAL WAKTU</th>
+            <th>SKOR EFISIENSI</th>
+            <th>AKSI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% recentRuns.forEach((run, index) => { %>
+            <tr>
+              <td><span class="rank-number <%= index === 0 ? 'rank-first' : '' %>"><%= String(index + 1).padStart(2, '0') %></span></td>
+              <td>
+                <div class="driver-cell">
+                  <strong><%= run.playerName %></strong>
+                  <small><%= run.teamName %> · <%= run.drivingStyle %></small>
+                </div>
+              </td>
+              <td class="circuit-cell"><%= run.Circuit ? run.Circuit.name : '-' %></td>
+              <td>
+                <div class="strategy-cell">
+                  <span class="tire tire-<%= run.stint1Compound.toLowerCase() %>" title="<%= run.stint1Compound %>"><%= run.stint1Compound[0] %> <small><%= run.stint1Laps %></small></span>
+                  <span class="strategy-arrow">→</span>
+                  <span class="tire tire-<%= run.stint2Compound.toLowerCase() %>" title="<%= run.stint2Compound %>"><%= run.stint2Compound[0] %> <small><%= run.stint2Laps %></small></span>
+                  <% if (run.stint3Laps > 0 && run.stint3Compound) { %>
+                    <span class="strategy-arrow">→</span>
+                    <span class="tire tire-<%= run.stint3Compound.toLowerCase() %>" title="<%= run.stint3Compound %>"><%= run.stint3Compound[0] %> <small><%= run.stint3Laps %></small></span>
+                  <% } %>
+                </div>
+              </td>
+              <td><strong class="time-value"><%= formatSeconds(run.totalRaceTime) %></strong></td>
+              <td>
+                <span class="score-pill <%= run.efficiencyScore >= 90 ? 'high' : (run.efficiencyScore >= 75 ? 'mid' : 'low') %>">
+                  <%= run.efficiencyScore %><small>/100</small>
+                </span>
+              </td>
+              <td>
+                <div class="actions">
+                  <a href="/results/<%= run.id %>" class="btn-sm">Telemetry</a>
+                  <a href="/simulate/<%= run.id %>/edit" class="btn-sm edit">Edit</a>
+                  <form action="/simulate/<%= run.id %>?_method=DELETE" method="POST" class="inline-form" onsubmit="return confirm('Hapus riwayat simulasi ini?')">
+                    <button type="submit" class="btn-sm del">Hapus</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</section>

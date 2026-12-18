@@ -1,0 +1,165 @@
+<section class="section form-page">
+  <div class="page-heading">
+    <div>
+      <div class="eyebrow"><span class="eyebrow-line"></span> RACE STRATEGY CONFIGURATION</div>
+      <h1><%= simulation ? 'Edit strategi pit stop' : 'Racik strategi balapan' %></h1>
+      <p class="section-description">Atur profil pembalap, pilih sirkuit, lalu susun kombinasi kompon dan durasi setiap stint.</p>
+    </div>
+    <a href="/" class="back-link"><span aria-hidden="true">←</span> Kembali ke command center</a>
+  </div>
+
+  <% if (error) { %>
+    <div class="alert-error" role="alert"><span class="alert-icon" aria-hidden="true">!</span><div><strong>Strategi belum dapat diproses</strong><p><%= error %></p></div></div>
+  <% } %>
+
+  <form action="<%= simulation ? '/simulate/' + simulation.id + '?_method=PUT' : '/simulate' %>" method="POST" class="form-card">
+    <div class="form-card-heading">
+      <div>
+        <span class="form-step">01 / RACE PROFILE</span>
+        <h2>Profil balapan</h2>
+        <p>Informasi dasar untuk mencatat simulasi strategi.</p>
+      </div>
+      <span class="form-heading-icon" aria-hidden="true">▤</span>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="playerName">Nama strategist</label>
+        <input id="playerName" type="text" name="playerName" required placeholder="Contoh: Nama kamu" value="<%= simulation ? simulation.playerName : '' %>" />
+      </div>
+      <div class="form-group">
+        <label for="teamName">Nama tim</label>
+        <input id="teamName" type="text" name="teamName" required placeholder="Contoh: Apex Racing Team" value="<%= simulation ? simulation.teamName : '' %>" />
+      </div>
+      <div class="form-group">
+        <label for="circuitSelect">Pilih sirkuit</label>
+        <select name="circuitId" id="circuitSelect" required onchange="updateTargetLaps()">
+          <% circuits.forEach(c => { %>
+            <option value="<%= c.id %>" data-laps="<%= c.totalLaps %>" <%= String(selectedCircuitId) === String(c.id) ? 'selected' : '' %>>
+              <%= c.name %> · <%= c.totalLaps %> lap · Pit loss <%= c.pitLossTime %>s
+            </option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="drivingStyle">Mode pace pembalap</label>
+        <select name="drivingStyle" id="drivingStyle">
+          <option value="balanced" <%= simulation && simulation.drivingStyle === 'balanced' ? 'selected' : '' %>>Balanced Pace · Normal</option>
+          <option value="push" <%= simulation && simulation.drivingStyle === 'push' ? 'selected' : '' %>>Aggressive Push · Lebih cepat, ban lebih aus</option>
+          <option value="conserve" <%= simulation && simulation.drivingStyle === 'conserve' ? 'selected' : '' %>>Tire Conservation · Hemat ban, pace lebih santai</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-divider"></div>
+
+    <div class="form-card-heading stint-heading">
+      <div>
+        <span class="form-step">02 / TYRE STRATEGY</span>
+        <h2>Konfigurasi stint ban</h2>
+        <p>Gunakan minimal dua jenis kompon berbeda selama balapan.</p>
+      </div>
+      <span class="form-heading-icon" aria-hidden="true">◉</span>
+    </div>
+
+    <div class="lap-counter-box">
+      <div class="lap-counter-copy">
+        <span class="form-step">LAP ALLOCATION</span>
+        <strong>Distribusi total lap</strong>
+        <small>Jumlah seluruh stint harus sama dengan target sirkuit.</small>
+      </div>
+      <div class="lap-counter-values">
+        <div><span>TARGET LAPS</span><strong id="targetLapsDisplay">-</strong></div>
+        <span class="lap-counter-divider">/</span>
+        <div><span>INPUT LAPS</span><strong id="currentLapsDisplay">0</strong></div>
+      </div>
+    </div>
+
+    <div class="form-tyre-guide">
+      <div class="form-tyre-guide-title"><span class="form-step">COMPOUND INFORMATION</span><strong>Pilih karakter ban untuk setiap stint</strong></div>
+      <div class="form-tyre-guide-items">
+        <div class="form-tyre-guide-item"><span class="broadcast-tyre-icon tire-soft"><b>S</b></span><div><strong>SOFT</strong><small>Responsif dan cepat, degradasi lebih tinggi.</small></div></div>
+        <div class="form-tyre-guide-item"><span class="broadcast-tyre-icon tire-medium"><b>M</b></span><div><strong>MEDIUM</strong><small>Kompromi pace dan daya tahan.</small></div></div>
+        <div class="form-tyre-guide-item"><span class="broadcast-tyre-icon tire-hard"><b>H</b></span><div><strong>HARD</strong><small>Lebih tahan lama untuk stint panjang.</small></div></div>
+      </div>
+    </div>
+
+    <div class="stint-grid">
+      <div class="stint-box stint-soft-accent">
+        <div class="stint-box-top"><span class="stint-number">STINT 01</span><span class="stint-role">START</span></div>
+        <h3>Starting compound</h3>
+        <div class="form-group">
+          <label for="stint1Compound">Kompon ban</label>
+          <select id="stint1Compound" name="stint1Compound">
+            <option value="Soft" <%= simulation && simulation.stint1Compound === 'Soft' ? 'selected' : '' %>>Soft · Cepat, cepat habis</option>
+            <option value="Medium" <%= !simulation || simulation.stint1Compound === 'Medium' ? 'selected' : '' %>>Medium · Seimbang</option>
+            <option value="Hard" <%= simulation && simulation.stint1Compound === 'Hard' ? 'selected' : '' %>>Hard · Awet, lebih lambat</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="stint1Laps">Jumlah lap</label>
+          <input id="stint1Laps" type="number" name="stint1Laps" class="lap-input" min="1" required value="<%= simulation ? simulation.stint1Laps : 20 %>" oninput="calcTotalLaps()" />
+        </div>
+      </div>
+
+      <div class="stint-box stint-medium-accent">
+        <div class="stint-box-top"><span class="stint-number">STINT 02</span><span class="stint-role">PIT STOP 01</span></div>
+        <h3>Second compound</h3>
+        <div class="form-group">
+          <label for="stint2Compound">Kompon ban</label>
+          <select id="stint2Compound" name="stint2Compound">
+            <option value="Soft" <%= simulation && simulation.stint2Compound === 'Soft' ? 'selected' : '' %>>Soft</option>
+            <option value="Medium" <%= simulation && simulation.stint2Compound === 'Medium' ? 'selected' : '' %>>Medium</option>
+            <option value="Hard" <%= !simulation || simulation.stint2Compound === 'Hard' ? 'selected' : '' %>>Hard</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="stint2Laps">Jumlah lap</label>
+          <input id="stint2Laps" type="number" name="stint2Laps" class="lap-input" min="1" required value="<%= simulation ? simulation.stint2Laps : 37 %>" oninput="calcTotalLaps()" />
+        </div>
+      </div>
+
+      <div class="stint-box stint-hard-accent">
+        <div class="stint-box-top"><span class="stint-number">STINT 03</span><span class="stint-role">OPSIONAL · 2 STOP</span></div>
+        <h3>Final compound</h3>
+        <div class="form-group">
+          <label for="stint3Compound">Kompon ban</label>
+          <select id="stint3Compound" name="stint3Compound">
+            <option value="Soft" <%= !simulation || simulation.stint3Compound === 'Soft' ? 'selected' : '' %>>Soft</option>
+            <option value="Medium" <%= simulation && simulation.stint3Compound === 'Medium' ? 'selected' : '' %>>Medium</option>
+            <option value="Hard" <%= simulation && simulation.stint3Compound === 'Hard' ? 'selected' : '' %>>Hard</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="stint3Laps">Jumlah lap <small>(0 jika 1-stop)</small></label>
+          <input id="stint3Laps" type="number" name="stint3Laps" class="lap-input" min="0" value="<%= simulation ? simulation.stint3Laps : 0 %>" oninput="calcTotalLaps()" />
+        </div>
+      </div>
+    </div>
+
+    <div class="form-note"><span aria-hidden="true">ⓘ</span> Regulasi simulasi: gunakan minimal 2 kompon ban berbeda dan pastikan total lap sesuai jumlah lap sirkuit.</div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary"><%= simulation ? 'Simpan perubahan strategi' : 'Jalankan simulasi' %> <span aria-hidden="true">↗</span></button>
+      <a href="/" class="btn btn-ghost">Batal</a>
+    </div>
+  </form>
+</section>
+
+<script>
+  function updateTargetLaps() {
+    const select = document.getElementById('circuitSelect');
+    const selected = select.options[select.selectedIndex];
+    document.getElementById('targetLapsDisplay').innerText = selected.getAttribute('data-laps');
+    calcTotalLaps();
+  }
+
+  function calcTotalLaps() {
+    const inputs = document.querySelectorAll('.lap-input');
+    let sum = 0;
+    inputs.forEach(input => sum += parseInt(input.value || 0, 10));
+    document.getElementById('currentLapsDisplay').innerText = sum;
+  }
+
+  updateTargetLaps();
+</script>
